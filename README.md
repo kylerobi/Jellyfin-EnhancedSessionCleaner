@@ -34,7 +34,7 @@ dotnet build -c Release
 1.  Open your Jellyfin Dashboard.
 2.  Go to **Plugins** > **Repositories**.
 3.  Click (+) Add Repository.
-4.  Name: `kylerobi plugins`
+4.  Name: `KyleRobi`
 5.  Repository URL: `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json`
 6.  Save and go to the Catalog to install **Enhanced Session Cleaner**.
 
