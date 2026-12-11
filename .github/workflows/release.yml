@@ -1,0 +1,138 @@
+name: Publish release
+
+# Actions -> Publish release -> Run workflow on main, with a version such as 2.1.3 and a changelog line,
+# publishes a production release: it builds the plugin, creates the vX.Y.Z tag and GitHub release with
+# Jellyfin.Plugin.EnhancedSessionCleaner_X.Y.Z.zip, checks the download, then adds the version to manifest.json on main.
+on:
+  workflow_dispatch:
+    inputs:
+      release_version:
+        description: "Release version X.Y.Z, e.g. 2.1.3"
+        required: true
+      changelog:
+        description: "Changelog shown in Jellyfin's plugin catalog (one line)"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write   # creates the tag and release and commits manifest.json
+    env:
+      TARGET_ABI: "12.0.0.0"   # keep in step with the Jellyfin.Controller version in the .csproj
+      RELEASE_VERSION: ${{ inputs.release_version }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          ref: main
+          fetch-depth: 0
+
+      # Only from main, only X.Y.Z, never a version that already exists, and only from the latest commit on main
+      # (a release built before the latest merge would ship without it).
+      - name: Check the release
+        id: check
+        shell: bash
+        env:
+          REF: ${{ github.ref }}
+          RUN_SHA: ${{ github.sha }}
+        run: |
+          if [[ "$REF" != refs/heads/main ]]; then
+            echo "::error::Run the release from main, not $REF."
+            exit 1
+          fi
+          if [[ ! "$RELEASE_VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+            echo "::error::Release version must look like 2.1.3, got: $RELEASE_VERSION"
+            exit 1
+          fi
+          tag="v$RELEASE_VERSION"
+          if git rev-parse -q --verify "refs/tags/$tag" >/dev/null; then
+            echo "::error::$tag already exists. A release's version can't be reused; pick the next one."
+            exit 1
+          fi
+          if [[ "$(git rev-parse HEAD)" != "$RUN_SHA" ]]; then
+            echo "::error::main moved on since this run started. Run the release again."
+            exit 1
+          fi
+          # Jellyfin offers the highest version, so a release must be newer than every version in manifest.json.
+          python3 -I - "$RELEASE_VERSION.0" <<'PY'
+          import json, sys
+          new = tuple(int(x) for x in sys.argv[1].split("."))
+          for pkg in json.load(open("manifest.json")):
+              for v in pkg.get("versions", []):
+                  if tuple(int(x) for x in v["version"].split(".")) >= new:
+                      sys.exit(f"::error::manifest.json already has {v['version']}; pick a higher version.")
+          PY
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+          echo "version=$RELEASE_VERSION.0" >> "$GITHUB_OUTPUT"
+          echo "zip=Jellyfin.Plugin.EnhancedSessionCleaner_$RELEASE_VERSION.zip" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/setup-dotnet@67a3573c9a986a3f9c594539f4ab511d57bb3ce9 # v4.3.1
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Build
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+        run: >
+          dotnet publish Jellyfin.Plugin.SessionCleaner/Jellyfin.Plugin.EnhancedSessionCleaner.csproj
+          -c Release -o dist
+          -p:Version="$VERSION"
+          -p:AssemblyVersion="$VERSION"
+          -p:FileVersion="$VERSION"
+
+      # Only the plugin DLL, at the top of the zip, like the earlier releases.
+      - name: Package
+        shell: bash
+        env:
+          ZIP: ${{ steps.check.outputs.zip }}
+        run: |
+          mkdir -p package
+          cp dist/Jellyfin.Plugin.EnhancedSessionCleaner.dll package/
+          (cd package && zip -X "../$ZIP" Jellyfin.Plugin.EnhancedSessionCleaner.dll)
+          unzip -l "$ZIP"
+
+      # Creates the tag on the commit that was built.
+      - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
+        with:
+          tag_name: ${{ steps.check.outputs.tag }}
+          target_commitish: ${{ github.sha }}
+          files: ${{ steps.check.outputs.zip }}
+          body: ${{ inputs.changelog }}
+          generate_release_notes: true
+
+      # Adds this release to the plugin repository manifest that Jellyfin reads and commits it to main.
+      - name: Update manifest.json
+        shell: bash
+        env:
+          VERSION: ${{ steps.check.outputs.version }}
+          TAG: ${{ steps.check.outputs.tag }}
+          ZIP: ${{ steps.check.outputs.zip }}
+          CHANGELOG: ${{ inputs.changelog }}
+          REPO: ${{ github.repository }}
+        run: |
+          url="https://github.com/${REPO}/releases/download/${TAG}/${ZIP}"
+          # Make sure the published download is really there and matches before Jellyfin is told about it.
+          curl -fsSL --retry 5 --retry-delay 5 -o published.zip "$url"
+          if ! cmp -s published.zip "$ZIP"; then
+            echo "::error::The file at $url doesn't match the build."
+            exit 1
+          fi
+          rm published.zip
+          python3 -I scripts/update_manifest.py manifest.json \
+            --version "$VERSION" \
+            --zip "$ZIP" \
+            --url "$url" \
+            --target-abi "$TARGET_ABI" \
+            --changelog "$CHANGELOG"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add manifest.json
+          git commit -m "manifest: add ${VERSION}"
+          git push origin HEAD:main
