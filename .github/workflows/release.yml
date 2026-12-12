@@ -91,12 +91,12 @@ jobs:
       - name: Package
         shell: bash
         env:
-          ZIP: ${{ steps.check.outputs.zip }}
+          ZIP_NAME: ${{ steps.check.outputs.zip }}
         run: |
           mkdir -p package
           cp dist/Jellyfin.Plugin.EnhancedSessionCleaner.dll package/
-          (cd package && zip -X "../$ZIP" Jellyfin.Plugin.EnhancedSessionCleaner.dll)
-          unzip -l "$ZIP"
+          (cd package && zip -X "../$ZIP_NAME" Jellyfin.Plugin.EnhancedSessionCleaner.dll)
+          unzip -l "$ZIP_NAME"
 
       # Creates the tag on the commit that was built.
       - uses: softprops/action-gh-release@3bb12739c298aeb8a4eeaf626c5b8d85266b0e65 # v2.6.2
@@ -113,21 +113,21 @@ jobs:
         env:
           VERSION: ${{ steps.check.outputs.version }}
           TAG: ${{ steps.check.outputs.tag }}
-          ZIP: ${{ steps.check.outputs.zip }}
+          ZIP_NAME: ${{ steps.check.outputs.zip }}
           CHANGELOG: ${{ inputs.changelog }}
           REPO: ${{ github.repository }}
         run: |
-          url="https://github.com/${REPO}/releases/download/${TAG}/${ZIP}"
+          url="https://github.com/${REPO}/releases/download/${TAG}/${ZIP_NAME}"
           # Make sure the published download is really there and matches before Jellyfin is told about it.
           curl -fsSL --retry 5 --retry-delay 5 -o published.zip "$url"
-          if ! cmp -s published.zip "$ZIP"; then
+          if ! cmp -s published.zip "$ZIP_NAME"; then
             echo "::error::The file at $url doesn't match the build."
             exit 1
           fi
           rm published.zip
           python3 -I scripts/update_manifest.py manifest.json \
             --version "$VERSION" \
-            --zip "$ZIP" \
+            --zip "$ZIP_NAME" \
             --url "$url" \
             --target-abi "$TARGET_ABI" \
             --changelog "$CHANGELOG"
