@@ -157,7 +157,7 @@
                             html += '<div class="secondary">[' + category + '] ' + esc(client) + ' - Last Activity: ' + esc(lastActivity) + '</div>';
                             html += playing;
                             html += '</div>';
-                            html += '<button is="emby-button" type="button" class="raised button-cancel" style="margin-left:10px;" onclick="SessionCleanerConfigurationPage.killSession(\'' + esc(deviceId) + '\')">';
+                            html += '<button is="emby-button" type="button" class="raised button-cancel" style="margin-left:10px;" data-device="' + esc(deviceId) + '">';
                             html += '<span>Kill</span>';
                             html += '</button>';
                             html += '</div>';
@@ -165,7 +165,15 @@
                     }
                     
                     var container = document.querySelector('#activeSessionsList');
-                    if(container) container.innerHTML = html;
+                    if (container) {
+                        container.innerHTML = html;
+                        // Device ids are chosen by the app that signed in, so they must never become part of a script.
+                        container.querySelectorAll('button[data-device]').forEach(function(button) {
+                            button.addEventListener('click', function() {
+                                SessionCleanerConfigurationPage.killSession(button.getAttribute('data-device'));
+                            });
+                        });
+                    }
                     Dashboard.hideLoadingMsg();
                 }, function() {
                     Dashboard.hideLoadingMsg();
