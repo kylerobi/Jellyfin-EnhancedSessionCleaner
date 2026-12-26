@@ -3,7 +3,7 @@
 ![Plugin Version](https://img.shields.io/badge/version-2.1.3.0-blue)
 ![Jellyfin Compatible](https://img.shields.io/badge/jellyfin-12.0--12.4-purple)
 
-**Enhanced Session Cleaner** is a new plugin based on the original Jellyfin Session Cleaner. It not only automates the removal of stale devices but puts the control back in your hands with a new dashboard interface.
+Signs out devices that haven't been used for a while, shows every active session in the Dashboard, and can stop videos that stay paused too long. Based on the original Jellyfin Session Cleaner.
 
 <p align="center">
   <img src="docs/screenshots/settings-and-sessions.png" width="720" alt="The plugin's dashboard page: cleanup days for web, TV and other clients, Stop Paused Playback settings, client detection keywords, and the Active Sessions list with a Kill button for each session">
