@@ -2,8 +2,8 @@
   {
     "guid": "51525091-B789-4243-9A9A-123456789ABC",
     "name": "Enhanced Session Cleaner",
-    "description": "Automatically removes sessions older than a configured limit. New features: View active sessions in the dashboard. Manually disconnect/kill specific sessions. Separate cleanup rules for web, TV and other clients. Optionally stop videos that stay paused too long without signing the client out.",
-    "overview": "Removes old sessions and allows manual session management.",
+    "description": "Signs out devices that haven't been used for a while, so your list of sessions stays short. Set how many days to keep web browsers, TVs and other apps, each with its own limit. A Dashboard page shows every active session, with a button to sign one out straight away. It can also stop videos that stay paused too long: the person stays signed in and keeps their place. That part is off until you turn it on.",
+    "overview": "Clean up old sessions, sign devices out, and stop playback left paused.",
     "owner": "Trewqa",
     "category": "Administration",
     "versions": [
