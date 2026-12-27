@@ -1,6 +1,6 @@
 # Jellyfin Enhanced Session Cleaner Plugin
 
-![Plugin Version](https://img.shields.io/badge/version-2.1.3.0-blue)
+![Plugin Version](https://img.shields.io/badge/version-2.1.4.0-blue)
 ![Jellyfin Compatible](https://img.shields.io/badge/jellyfin-12.0--12.4-purple)
 
 Signs out devices that haven't been used for a while, shows every active session in the Dashboard, and can stop videos that stay paused too long. Based on the original Jellyfin Session Cleaner.
@@ -20,6 +20,19 @@ Signs out devices that haven't been used for a while, shows every active session
 *   **Auto-Cleanup**: Automatically removes sessions/devices that have been inactive for a configurable number of days.
 *   **Per-Client Cleanup Rules**: Set separate retention periods for **web** (browser) sessions, **TV** clients (Android TV, Roku, Apple TV, webOS, Tizen, Kodi, ...) and **all other** clients. Leave a web/TV value empty to use the default, or set it to `0` to never clean that client type. The keywords used to detect web and TV clients are editable, and each active session in the dashboard shows the type it was detected as.
 *   **Stop Paused Playback**: Optionally stop videos that stay paused longer than a set number of minutes, with separate limits for web, TV and other clients. The client is **not** signed out and the resume position is kept; an optional message is shown on the client. Off by default.
+
+##  Compatibility
+
+*   **Required:** Jellyfin 12.0 to 12.4. No other plugin is needed.
+*   **Optional plugins:** none.
+*   **Tested with:** Jellyfin 12.4 in Docker (the settings page and the active sessions list). Not tested: Jellyfin 10.x (use version 1.x there).
+
+##  Security
+
+*   The plugin adds no web addresses of its own and makes no requests to other servers. Its Dashboard page uses Jellyfin's own Sessions API with the administrator's sign-in.
+*   It can sign out devices and stop playback, so only administrators can use the Kill button, the settings and the scheduled tasks.
+*   Cleaning signs a device out, so people have to sign in again on it. Stopping paused playback does not sign anyone out.
+*   Set a cleanup value of `0` to never clean that type of client.
 
 ##  Build & Installation
 
