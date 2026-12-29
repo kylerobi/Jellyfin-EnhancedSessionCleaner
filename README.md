@@ -1,9 +1,9 @@
-# Jellyfin Enhanced Session Cleaner Plugin
+# Session Manager for Jellyfin
 
-![Plugin Version](https://img.shields.io/badge/version-2.1.4.0-blue)
+![Plugin Version](https://img.shields.io/badge/version-2.2.0.0-blue)
 ![Jellyfin Compatible](https://img.shields.io/badge/jellyfin-12.0--12.4-purple)
 
-Signs out devices that haven't been used for a while, shows every active session in the Dashboard, and can stop videos that stay paused too long. Based on the original Jellyfin Session Cleaner.
+Signs out devices that haven't been used for a while, shows every active session in the Dashboard, and can stop videos that stay paused too long. Based on the original Jellyfin Session Cleaner. Called **Enhanced Session Cleaner** up to version 2.1.4.
 
 <p align="center">
   <img src="docs/screenshots/settings-and-sessions.png" width="720" alt="The plugin's dashboard page: cleanup days for web, TV and other clients, Stop Paused Playback settings, client detection keywords, and the Active Sessions list with a Kill button for each session">
@@ -51,9 +51,11 @@ dotnet build -c Release
 3.  Click (+) Add Repository.
 4.  Name: `KyleRobi`
 5.  Repository URL: `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json`
-6.  Save and go to the Catalog to install **Enhanced Session Cleaner**.
+6.  Save and go to the Catalog to install **Session Manager**.
 
 This one repository lists all of my Jellyfin plugins, so you only add it once. If you already added this plugin's own repository (`https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-enhancedsessioncleaner/main/manifest.json`), it still works, but remove it after adding the shared one so the plugin isn't listed twice.
+
+> **Updating from Enhanced Session Cleaner 2.x?** Update it like any other plugin and restart Jellyfin. Your settings are kept, and the version with the old name is removed.
 
 > **Upgrading from 1.x (Jellyfin 10.11)?** Uninstall the old version first, or delete its `Enhanced Session Cleaner_1.0.0.0` folder from Jellyfin's `plugins` folder, then restart. Otherwise the old copy can stop the new one from loading.
 

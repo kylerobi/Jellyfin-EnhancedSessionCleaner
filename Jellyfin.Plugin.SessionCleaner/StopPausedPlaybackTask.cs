@@ -61,7 +61,7 @@ public class StopPausedPlaybackTask : IScheduledTask, IConfigurableScheduledTask
     {
         if (SessionCleanerPlugin.Instance?.Configuration.StopPausedPlayback != true)
         {
-            _logger.LogInformation("Stop Paused Playback is turned off in the Enhanced Session Cleaner settings");
+            _logger.LogInformation("Stop Paused Playback is turned off in the Session Manager settings");
             return;
         }
 

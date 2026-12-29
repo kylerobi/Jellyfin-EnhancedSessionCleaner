@@ -35,10 +35,10 @@ public class SessionCleanerPlugin : BasePlugin<PluginConfiguration>, IHasWebPage
     public override Guid Id => _id;
 
     /// <inheritdoc />
-    public override string Name => "Enhanced Session Cleaner";
+    public override string Name => "Session Manager";
 
     /// <inheritdoc />
-    public override string Description => "Cleans old sessions and allows manual control.";
+    public override string Description => "Shows active sessions, signs out unused devices and stops videos left paused.";
 
     /// <inheritdoc />
     public IEnumerable<PluginPageInfo> GetPages()
