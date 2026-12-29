@@ -6,7 +6,6 @@ name: Publish beta
 on:
   push:
     branches: [beta]
-    paths-ignore: ["**.md", "docs/**"]
 
 permissions:
   contents: read
