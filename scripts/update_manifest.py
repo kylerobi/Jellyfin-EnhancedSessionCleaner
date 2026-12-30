@@ -2,8 +2,8 @@
 """Add (or replace) one version entry in the Jellyfin plugin repository manifest.
 
 Used by the release workflow:
-  update_manifest.py manifest.json --version 1.0.1.0 --zip Jellyfin.Plugin.EnhancedSessionCleaner_1.0.1.zip \
-      --url https://github.com/OWNER/REPO/releases/download/v1.0.1/Jellyfin.Plugin.EnhancedSessionCleaner_1.0.1.zip \
+  update_manifest.py manifest.json --version 1.0.1.0 --zip session-manager_1.0.1.zip \
+      --url https://github.com/OWNER/REPO/releases/download/v1.0.1/session-manager_1.0.1.zip \
       --target-abi 12.0.0.0 --changelog "What changed"
 """
 import argparse
@@ -13,6 +13,7 @@ import json
 import re
 
 GUID = "51525091-B789-4243-9A9A-123456789ABC"
+NAME = "Session Manager"  # set together with the first version that has this name
 
 
 def main() -> None:
@@ -41,6 +42,7 @@ def main() -> None:
     if package is None:
         raise SystemExit(f"no package with guid {GUID} in {a.manifest}")
 
+    package["name"] = NAME
     entry = {
         "version": a.version,
         "changelog": a.changelog,
