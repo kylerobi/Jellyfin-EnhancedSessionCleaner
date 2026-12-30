@@ -1,6 +1,6 @@
 # Session Manager for Jellyfin
 
-![Plugin Version](https://img.shields.io/badge/version-2.2.0.0-blue)
+![Plugin Version](https://img.shields.io/badge/version-2.2.1.0-blue)
 ![Jellyfin Compatible](https://img.shields.io/badge/jellyfin-12.0--12.4-purple)
 
 Signs out devices that haven't been used for a while, shows every active session in the Dashboard, and can stop videos that stay paused too long. Based on the original Jellyfin Session Cleaner. Called **Enhanced Session Cleaner** up to version 2.1.4.
@@ -58,6 +58,8 @@ This one repository lists all of my Jellyfin plugins, so you only add it once. I
 > **Updating from Enhanced Session Cleaner 2.x?** Update it like any other plugin and restart Jellyfin. Your settings are kept, and the version with the old name is removed.
 
 > **Upgrading from 1.x (Jellyfin 10.11)?** Uninstall the old version first, or delete its `Enhanced Session Cleaner_1.0.0.0` folder from Jellyfin's `plugins` folder, then restart. Otherwise the old copy can stop the new one from loading.
+
+**Tabs and Menus:** Session Manager is meant to run together with [Tabs and Menus](https://github.com/kylerobi/jellyfin-plugin-tabs-and-menus). If that plugin is missing, the settings page offers to install it; if you still have Custom Tabs, it offers to replace it and keeps your tabs and settings. Session Manager works without it too.
 
 ## Credits & License
 
