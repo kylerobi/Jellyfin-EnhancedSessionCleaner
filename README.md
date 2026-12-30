@@ -1,6 +1,6 @@
 # Session Manager for Jellyfin
 
-![Plugin Version](https://img.shields.io/badge/version-2.2.0.0-blue)
+![Plugin Version](https://img.shields.io/badge/version-2.2.1.0-blue)
 ![Jellyfin Compatible](https://img.shields.io/badge/jellyfin-12.0--12.4-purple)
 
 Signs out devices that haven't been used for a while, shows every active session in the Dashboard, and can stop videos that stay paused too long. Based on the original Jellyfin Session Cleaner. Called **Enhanced Session Cleaner** up to version 2.1.4.
