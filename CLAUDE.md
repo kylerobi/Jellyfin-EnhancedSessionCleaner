@@ -16,7 +16,7 @@ Jellyfin plugin (C#, `Jellyfin.Plugin.SessionCleaner/`) called Session Manager, 
 ## Releases
 
 - Releases happen after the PR is merged, from the latest `main`. Claude publishes them with the **Publish release** button, but only after asking the maintainer and getting a yes each time:
-  `gh api -X POST repos/kylerobi/Jellyfin-EnhancedSessionCleaner/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[release_version]=X.Y.Z' -f 'inputs[changelog]=What changed, in one line'`
+  `gh api -X POST repos/kylerobi/jellyfin-plugin-session-manager/actions/workflows/release.yml/dispatches -f ref=main -f 'inputs[release_version]=X.Y.Z' -f 'inputs[changelog]=What changed, in one line'`
   (or Actions → Publish release → Run workflow on `main`).
 - The workflow (`.github/workflows/release.yml`) builds version `X.Y.Z.0`, creates the `vX.Y.Z` tag and release with `session-manager_X.Y.Z.zip` (the DLL only), checks the uploaded zip, then adds the version to `manifest.json` on `main`. It refuses versions that already exist or aren't higher than every version in `manifest.json`.
 - The version in `Directory.Build.props`, the `.csproj`, `build.yaml` and the README badge isn't used by the workflow; update it in the PR anyway so local builds match.

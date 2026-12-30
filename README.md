@@ -53,7 +53,7 @@ dotnet build -c Release
 5.  Repository URL: `https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-repo/main/manifest.json`
 6.  Save and go to the Catalog to install **Session Manager**.
 
-This one repository lists all of my Jellyfin plugins, so you only add it once. If you already added this plugin's own repository (`https://raw.githubusercontent.com/kylerobi/jellyfin-plugin-enhancedsessioncleaner/main/manifest.json`), it still works, but remove it after adding the shared one so the plugin isn't listed twice.
+This one repository lists all of my Jellyfin plugins, so you only add it once. If you already added this plugin's own repository (the `manifest.json` in this repo, under its current or an older name), it still works, but remove it after adding the shared one so the plugin isn't listed twice.
 
 > **Updating from Enhanced Session Cleaner 2.x?** Update it like any other plugin and restart Jellyfin. Your settings are kept, and the version with the old name is removed.
 
