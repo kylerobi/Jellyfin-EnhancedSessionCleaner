@@ -22,3 +22,7 @@ Jellyfin plugin (C#, `Jellyfin.Plugin.SessionCleaner/`) called Session Manager, 
 - The version in `Directory.Build.props`, the `.csproj`, `build.yaml` and the README badge isn't used by the workflow; update it in the PR anyway so local builds match.
 - Don't delete or recreate a release after the workflow has run: the zip is attached to the original release, so a recreated one has no download and Jellyfin fails to install it.
 - Never edit `manifest.json` by hand except to remove a broken entry. A release's version can't be reused. If a release goes wrong, release the next version.
+
+## Tabs and Menus notice
+
+The settings page starts with a notice that asks for the Tabs and Menus plugin (`needsTabsAndMenus`). Every plugin of the catalog has the same block; its source is `docs/needs-tabs-and-menus.html` in jellyfin-plugin-tabs-and-menus. Change it there first, then copy it.

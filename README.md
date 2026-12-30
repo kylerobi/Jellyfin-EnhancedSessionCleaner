@@ -59,6 +59,8 @@ This one repository lists all of my Jellyfin plugins, so you only add it once. I
 
 > **Upgrading from 1.x (Jellyfin 10.11)?** Uninstall the old version first, or delete its `Enhanced Session Cleaner_1.0.0.0` folder from Jellyfin's `plugins` folder, then restart. Otherwise the old copy can stop the new one from loading.
 
+**Tabs and Menus:** Session Manager is meant to run together with [Tabs and Menus](https://github.com/kylerobi/jellyfin-plugin-tabs-and-menus). If that plugin is missing, the settings page offers to install it; if you still have Custom Tabs, it offers to replace it and keeps your tabs and settings. Session Manager works without it too.
+
 ## Credits & License
 
 This project is a **hard fork** of the original [Jellyfin Session Cleaner Plugin](https://github.com/jellyfin/jellyfin-plugin-sessioncleaner).
